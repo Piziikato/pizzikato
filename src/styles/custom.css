@@ -1,0 +1,6 @@
+/* Eigene Ergänzungen zum Theme-Stylesheet. */
+
+/* Rückmeldung des Gutschein-Formulars */
+.form-status:empty {
+  display: none;
+}

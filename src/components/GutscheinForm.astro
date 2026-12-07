@@ -1,0 +1,174 @@
+---
+// Gutschein-Bestellformular.
+// Versand über Web3Forms, sobald PUBLIC_WEB3FORMS_KEY gesetzt ist (siehe README).
+// Ohne Key öffnet das Formular stattdessen das E-Mail-Programm mit vorausgefüllter Nachricht.
+import { contact, gutscheinForm } from '../data/site';
+
+const field = (name: string, placeholder: string, type = 'text', required = true) => ({ name, placeholder, type, required });
+---
+
+<form
+  novalidate
+  action={gutscheinForm.endpoint}
+  method="POST"
+  class="uk-margin"
+  id="gutschein-form"
+  data-access-key={gutscheinForm.accessKey}
+  data-mail={contact.email}
+>
+  <input type="hidden" name="subject" value={gutscheinForm.subject} />
+  <input type="hidden" name="from_name" value="pizzikato.de" />
+  <input type="checkbox" name="botcheck" class="uk-hidden" tabindex="-1" autocomplete="off" />
+
+  <div class="uk-grid-margin uk-grid tm-grid-expand uk-grid-divider" uk-grid>
+    <div class="uk-grid-item-match uk-flex-middle uk-width-1-2@m">
+      <div class="uk-panel uk-width-1-1">
+        <slot />
+      </div>
+    </div>
+
+    <div class="uk-width-1-2@m">
+      <div class="uk-margin">
+        <div class="uk-form-controls">
+          <input class="uk-input" id="Name" type="text" name="Name" required placeholder="Gutschein wird ausgestellt für: (Name)" aria-label="Gutschein wird ausgestellt für (Name)" />
+        </div>
+      </div>
+
+      <h6>Rechnungsanschrift</h6>
+
+      <div class="uk-margin">
+        <div class="uk-flex-middle uk-grid-small uk-child-width-1-1" uk-grid>
+          {[field('Namerechnung', 'Name'), field('Strasserechnung', 'Straße')].map((f) => (
+            <div class="el-item">
+              <div class="uk-form-controls">
+                <input class="uk-input" id={f.name} type={f.type} name={f.name} required={f.required} placeholder={f.placeholder} aria-label={f.placeholder} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="uk-margin">
+        <div class="uk-flex-middle uk-grid-small uk-child-width-1-2@m" uk-grid>
+          {[field('PLZRechnung', 'PLZ'), field('Ortrechnung', 'Ort')].map((f) => (
+            <div class="el-item">
+              <div class="uk-form-controls">
+                <input class="uk-input" id={f.name} type={f.type} name={f.name} required={f.required} placeholder={f.placeholder} aria-label={f.placeholder} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="uk-margin">
+        <div class="uk-flex-middle uk-grid-small uk-child-width-1-2@m" uk-grid>
+          {[field('Email', 'E-Mail', 'email'), field('Telefon', 'Telefon', 'tel', false)].map((f) => (
+            <div class="el-item">
+              <div class="uk-form-controls">
+                <input class="uk-input" id={f.name} type={f.type} name={f.name} required={f.required} placeholder={f.placeholder} aria-label={f.placeholder} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="uk-panel uk-margin-top uk-margin-remove-bottom"><p>Anzahl der Probestunden (á 30 min)</p></div>
+      <div class="uk-margin-remove-top uk-margin-bottom">
+        <fieldset style="border-width: 0; margin: 0; padding: 0;">
+          <legend class="uk-hidden-visually">Anzahl der Probestunden</legend>
+          <div class="uk-form-controls">
+            <div class="uk-grid-small uk-child-width-auto" uk-grid>
+              {[
+                { value: '30', label: '1 Stunde' },
+                { value: '90', label: '3 Stunden' },
+                { value: '150', label: '5 Stunden' },
+              ].map((option) => (
+                <label class="uk-flex uk-margin-right" for={`Stunden_${option.value}`}>
+                  <div><input id={`Stunden_${option.value}`} type="radio" name="Stunden" required class="uk-radio" value={option.value} data-label={option.label} /></div>
+                  <div class="uk-margin-small-left"><p>{option.label}</p></div>
+                </label>
+              ))}
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="uk-margin">
+        <div class="uk-form-controls">
+          <textarea class="uk-textarea" id="Nachricht" name="Nachricht" placeholder="Nachricht / zusätzliche Notizen" aria-label="Nachricht / zusätzliche Notizen" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="uk-margin">
+        <button type="submit" class="el-content uk-inline uk-button uk-button-primary">
+          <span class="ye-form--btn-content">
+            <span uk-icon="cart"></span>
+            <span class="uk-text-middle">Gutschein kaufen</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="form-status uk-margin" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#gutschein-form');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  const showStatus = (message: string, type: 'success' | 'danger') => {
+    if (!status) return;
+    status.className = `form-status uk-margin uk-alert uk-alert-${type}`;
+    status.textContent = message;
+  };
+
+  const markInvalid = () => {
+    form?.querySelectorAll<HTMLInputElement>('input, textarea').forEach((el) => {
+      el.classList.toggle('uk-form-danger', !el.checkValidity());
+    });
+  };
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    markInvalid();
+    if (!form.checkValidity()) {
+      showStatus('Bitte fülle alle Pflichtfelder korrekt aus und wähle die Anzahl der Stunden.', 'danger');
+      return;
+    }
+
+    const data = new FormData(form);
+    const stunden = form.querySelector<HTMLInputElement>('input[name="Stunden"]:checked');
+    data.set('Stunden', `${stunden?.dataset.label} (${stunden?.value},00 EUR)`);
+    const accessKey = form.dataset.accessKey;
+
+    // Ohne Web3Forms-Key: E-Mail-Programm mit vorausgefüllter Bestellung öffnen
+    if (!accessKey) {
+      const lines = ['Name', 'Namerechnung', 'Strasserechnung', 'PLZRechnung', 'Ortrechnung', 'Email', 'Telefon', 'Stunden', 'Nachricht']
+        .map((key) => `${key}: ${data.get(key) ?? ''}`)
+        .join('\n');
+      window.location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(String(data.get('subject')))}&body=${encodeURIComponent(lines)}`;
+      return;
+    }
+
+    data.set('access_key', accessKey);
+    data.set('replyto', String(data.get('Email') ?? ''));
+    if (button) button.disabled = true;
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
+      form.reset();
+      showStatus('Vielen Dank! Deine Bestellung ist bei uns eingegangen. Wir melden uns in Kürze bei Dir.', 'success');
+    } catch {
+      showStatus('Leider ist beim Senden ein Fehler aufgetreten. Bitte versuche es erneut oder schreibe uns direkt an info@pizzikato.de.', 'danger');
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>

@@ -1,0 +1,129 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import GutscheinForm from '../components/GutscheinForm.astro';
+import { contact } from '../data/site';
+import heroBild from '../assets/images/hero-kontakt.jpg';
+import gutscheinBild from '../assets/images/gutschein.jpg';
+
+// Hintergrundbild für den Kopfbereich (wird von UIkit per uk-img geladen)
+const heroWebp = await getImage({ src: heroBild, widths: [768, 1024, 1366, 1600, 1920, 2560], format: 'webp' });
+const heroFallback = await getImage({ src: heroBild, width: 1920, format: 'jpg' });
+const heroSources = JSON.stringify([
+  { type: 'image/webp', srcset: heroWebp.srcSet.attribute, sizes: '(max-aspect-ratio: 2560/1703) 150vh' },
+]);
+---
+
+<Layout
+  title="Gitarre lernen in Taunusstein - pizzikato"
+  description="Kontakt zu Erik Neumann, Gitarrenunterricht in Taunusstein und Wiesbaden, ausgebildeter Musiklehrer für Konzertgitarre. Jetzt Gitarre lernen!"
+  transparentHeader
+>
+  <!-- Kontakt -->
+  <div class="uk-section-default uk-preserve-color uk-light uk-position-relative">
+    <div
+      class="uk-background-norepeat uk-background-cover uk-background-center-center uk-background-fixed uk-section uk-flex uk-flex-middle"
+      data-sources={heroSources}
+      data-src={heroFallback.src}
+      uk-img
+      uk-height-viewport="offset-top: true;"
+    >
+      <div class="uk-position-cover" style="background-color: rgba(0, 0, 0, 0.19);"></div>
+      <div class="uk-width-1-1">
+        <div class="uk-container uk-position-relative">
+          <div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+            <div class="uk-width-1-1@m">
+              <h1 class="uk-h5 uk-margin-remove-bottom">Gitarre lernen – Ein Einstieg in die Welt der Musik</h1>
+              <div class="uk-heading-small uk-margin-remove-top">Kontakt</div>
+              <ul class="uk-list">
+                <li class="el-item">
+                  <div class="uk-child-width-expand uk-grid-small" uk-grid>
+                    <div class="uk-width-small uk-text-break"><div class="el-title uk-margin-remove">Telefon:</div></div>
+                    <div>
+                      <div class="el-content uk-panel">
+                        <a class="uk-margin-remove-last-child" href={contact.phoneHref}><p>{contact.phone}</p></a>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li class="el-item">
+                  <div class="uk-child-width-expand uk-grid-small" uk-grid>
+                    <div class="uk-width-small uk-text-break"><div class="el-title uk-margin-remove">E-Mail:</div></div>
+                    <div>
+                      <div class="el-content uk-panel">
+                        <a class="uk-margin-remove-last-child" href={`mailto:${contact.email}`}><p>{contact.email}</p></a>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li class="el-item">
+                  <div class="uk-child-width-expand uk-grid-small" uk-grid>
+                    <div class="uk-width-small uk-text-break"><div class="el-title uk-margin-remove">Anschrift:</div></div>
+                    <div>
+                      <div class="el-content uk-panel"><p>{contact.street}<br />{contact.city}</p></div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gutschein -->
+  <div class="uk-section-default uk-section uk-section-large">
+    <div class="uk-container">
+      <div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+        <div class="uk-width-1-1">
+          <GutscheinForm>
+            <h2 class="uk-h1">Gutschein verschenken</h2>
+            <div class="uk-panel uk-margin">
+              <p>Du hast die Möglichkeit einen oder mehrere Gutscheine zu erwerben und zu verschenken. Der Gutschein beinhaltet je nach Auswahl 1, 3 oder 5 Unterrichtsstunden á 30 Minuten. Die Unterrichtstermine werden ganz individuell mit dem Teilnehmer je nach zeitlicher Kapazität abgestimmt.</p>
+              <p>Eine Unterrichtsstunde kostet 30,00 EUR.</p>
+              <p>Den Gutschein erhältst Du von uns per Post zugeschickt, sobald der Rechnungsbetrag auf unserem Konto eingegangen ist.</p>
+              <p>Für Fragen stehen wir Dir selbstverständlich telefonisch oder per Mail zur Verfügung. Eine Bestellung ist verbindlich.</p>
+            </div>
+          </GutscheinForm>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bild -->
+  <div class="uk-section-default uk-section uk-padding-remove-vertical">
+    <div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+      <div class="uk-width-1-1">
+        <div class="uk-margin" uk-slideshow="minHeight: 300; maxHeight: 550;">
+          <div class="uk-position-relative">
+            <div class="uk-slideshow-items">
+              <div class="el-item">
+                <Picture
+                  src={gutscheinBild}
+                  alt=""
+                  class="el-image"
+                  widths={[768, 1024, 1366, 1600, 1920, 2560]}
+                  sizes="(min-width: 2560px) 2560px"
+                  formats={['webp']}
+                  uk-cover=""
+                />
+              </div>
+            </div>
+            <div class="uk-visible@s uk-position-medium uk-position-center-left" uk-inverse>
+              <a class="el-slidenav" href="#" uk-slidenav-previous uk-slideshow-item="previous" aria-label="Vorheriges Bild"></a>
+            </div>
+            <div class="uk-visible@s uk-position-medium uk-position-center-right" uk-inverse>
+              <a class="el-slidenav" href="#" uk-slidenav-next uk-slideshow-item="next" aria-label="Nächstes Bild"></a>
+            </div>
+            <div class="uk-position-bottom-center uk-position-medium uk-visible@s" uk-inverse>
+              <ul class="el-nav uk-slideshow-nav uk-dotnav uk-flex-center" uk-margin>
+                <li uk-slideshow-item="0"><a href="#" aria-label="Bild 1"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

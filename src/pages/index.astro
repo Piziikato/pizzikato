@@ -1,0 +1,229 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import signet from '../assets/pizzikato_signet_sw.svg';
+import hero from '../assets/images/hero-startseite.jpg';
+import konzertgitarre from '../assets/images/konzertgitarre.jpg';
+import eGitarre from '../assets/images/e-gitarre.jpg';
+import bassgitarre from '../assets/images/bassgitarre.jpg';
+import akustikgitarre from '../assets/images/akustikgitarre.jpg';
+import violoncello from '../assets/images/violoncello.jpg';
+import cajon from '../assets/images/cajon.jpg';
+
+const leistungen = [
+  'Gitarrenunterricht bei einem professionell ausgebildetem Lehrer',
+  'Einzel- oder Gruppenunterricht',
+  '10% Rabatt auf Unterricht für Geschwisterpaare oder Pärchen',
+  '36 garantierte Unterrichtseinheiten pro Jahr',
+  'Umsatzsteuerbefreiung nach § 4 Nr. 21 UStG',
+  'Zahlung per Überweisung',
+  'Mieten von hochwertigen Einsteigerinstrumenten ab 15,00 EUR im Monat',
+];
+
+const instrumente = [
+  {
+    titel: 'Die Konzertgitarre',
+    bild: konzertgitarre,
+    alt: 'Konzertgitarre',
+    text: [
+      'Die Konzertgitarre, oder auch spanische Gitarre oder Klassikgitarre genannt, wie wir sie heute kennen, gibt es erst seit dem 18. Jahrhundert. Seit Ende des 18. Jahrhunderts ist sie auch in Deutschland ein Modeinstrument. Vor allem in der Jugendbewegung des 20. Jahrhunderts war sie sehr beliebt und wurde unter anderem auch als „Klampfe“ oder „Zupfgeige“ bekannt. Seitdem ist die Konzertgitarre nicht mehr wegzudenken. Ihre Saiten sind mit Nylon- oder Carbonsaiten bespannt, was sie im Wesentlichen von anderen Gitarren unterscheidet. Sie hat ein breites Griffbrett, was sie gepaart mit den speziellen Saiten zu einer richtig guten Anfängergitarre macht. Ihre Saiten sind auf die Töne E-A-D-G-H-E gestimmt.',
+      'Nicht nur in der Klassik, sondern auch im Bereich der Popmusik kommt die klassische Gitarre zum Einsatz. Der weltberühmte Gitarrist Santana verwendet beispielsweise den warmen Klang dieses Instruments und auch Eric Clapton spielt einige Balladen auf dieser Gitarre, um nur zwei von vielen bekannten Musikern dieser Richtung zu nennen. Bands, wie beispielsweise Pink Floyd, nutzen ebenfalls bei dem ein oder anderen Song die klassische Gitarre.',
+      'Durch diese Form der Gitarre sind weitere Unterarten entstanden, wie z.B. die Akustikgitarre, die mit Stahlsaiten gespielt wird oder auch die E-Gitarre und viele weitere.',
+    ],
+  },
+  {
+    titel: 'Die E-Gitarre',
+    bild: eGitarre,
+    alt: 'E-Gitarre',
+    text: [
+      'Wer kennt sie nicht? Die E-Gitarre! Das Instrument, dass sich am Meisten in der Rockmusik durchgesetzt hat. Sie wurde dazu entwickelt, eine elektrische Tonabnahme zu ermöglichen und damit die Lautstärke zu erhöhen. Vor allem Jazzmusiker konnten sich zur damaligen Zeit mit ihren Gitarren schwer gegen Bläser, Schlagzeug oder auch nur ein einzelnes Klavier behaupten. Mit der E-Gitarre ist die Lautstärke nun regulierbar und kann somit auch gerade in Musikgruppen gut eingesetzt werden.',
+      'Viele weltbekannte Bands benutzen den elektrischen Sound dieser Gitarre, die sich im Wesentlichen durch die elektronische Verstärkung des Klangs von der Akustikgitarre unterscheidet. Man kann allerdings auch andere Musikrichtungen wie Jazz, Blues, Funk und Soul mit ihr spielen. Die E-Gitarre findet fast überall ihren Platz. Um den speziellen Sound hervorzurufen, benötigt man zusätzlich einen Verstärker, der mittels eines Gitarrenkabels mit der Gitarre verbunden wird.',
+    ],
+  },
+  {
+    titel: 'Die Bassgitarre',
+    bild: bassgitarre,
+    alt: 'Bassgitarre',
+    text: [
+      'Die Bassgitarre entstand Mitte des 19. Jahrhunderts und wurde damals auch als Kontragitarre bezeichnet, da sie zur damaligen Zeit zusätzlich zu den sechs Griffseiten noch mit fünf bis zwölf Basssaiten auf einem zweiten Griffbrett ausgestattet wurde. Der Klang der heutigen Bassgitarre, die nur vier Stahlsaiten auf einem Griffbrett hat, ist eine Oktave tiefer als in Notenschriften notiert. Ihre Grundstimmung beinhaltet die vier Basstöne E-A-D-G einer Gitarre. Die Bassgitarre wird hauptsächlich zur Liedbegleitung genutzt. Genau wie die E-Gitarre ist auch diese Gitarre mit einem Elektroanschluss versehen, um ihre Lautstärke zu erhöhen.',
+    ],
+  },
+  {
+    titel: 'Die Akustikgitarre',
+    bild: akustikgitarre,
+    alt: 'Akustikgitarre',
+    text: [
+      'Die Akustikgitarre, manchmal auch Stahlsaitengitarre genannt, wird ähnlich wie die E-Gitarre, eher in der Popmusik als Rhythmusinstrument verwendet. Ob fetzige Akkorde oder eher ruhigere Lieder; die Akustikgitarre findet in der Liedbegleitung immer ihren Platz. Solistisch kann dieses Instrument ebenfalls gut eingesetzt werden. Als Vorbild dafür fungieren Musiker wie Andy McKee, Tommy Emmanuel oder auch aus der jüngeren Generation Alexandr Misko und Marcin Patrzalek. Die Akustikgitarre hat einen schmalen Hals und ist mit Stahlsaiten bespannt, was sie im Großen und Ganzen von der Konzertgitarre unterscheidet.',
+    ],
+  },
+  {
+    titel: 'Das Violoncello',
+    bild: violoncello,
+    alt: 'Violoncello',
+    text: [
+      'Das Violoncello; ein wirklich ästhetisches Instrument, das mit seinem runden und warmen Ton beeindruckt. Das Violoncello, oder kurz Cello, kann auf eine lange Geschichte zurückblicken. Schon vor über 450 Jahren hat man dieses Instrument gespielt. Damals aber noch nicht so wie heute. Erst der berühmte Geigenbauer Antonio Stradivari entwickelte vor 300 Jahren die Form und Größe des Cellos, wie wir es auch heute kennen. Der Stachel kam allerdings erst etwa 100 Jahre später dazu. Wir kennen das Cello aus verschieden Musikepochen, wie zum Beispiel aus Barock, Klassik, Romantik, aber auch aus dem Jazz, Rock-Pop und südamerikanischen Tango. Man sieht, das Cello ist ein richtiges allround Instrument.',
+      'Es ist mit vier (meist Stahl-) Saiten bespannt, die ungegriffen auf die Töne C-D-G-A gestimmt sind. Der Ton entsteht durch die Schwingung der Saiten, die durch das Anstreichen des Bogens hervorgerufen werden.',
+    ],
+  },
+  {
+    titel: 'Das Cajon',
+    bild: cajon,
+    alt: 'Cajon',
+    text: [
+      'Dieses Perkussionsinstrument kommt ursprünglich aus Peru und Kuba. So richtig bekannt wurde es durch den berühmten Flamenco-Gitarristen Paco de Lucia aus Spanien, der dieses Instrument auf einer Tour in den 70er Jahren durch Peru entdeckt hat und somit nach Europa brachte. Dadurch wurden Cajons schnell zum festen Bestandteil des spanischen Flamencos.',
+      'Schlagzeuger entdeckten für sich dieses neue Instrument und setzten verschiedene Stile auf dem Cajon um. Das moderne Cajon, wie wir es heute kennen, klingt jedoch dem Schlagzeug sehr ähnlich.',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Gitarrenunterricht in Taunusstein - Erik Neumann"
+  description="Erik Neumann bietet den Gitarrenunterricht in Taunusstein an. Er ist ein Gitarrenlehrer, der Kurse für Anfänger bis hin zu Fortgeschrittenen anbietet."
+  transparentHeader
+>
+  <!-- Hero -->
+  <div class="uk-section-default uk-inverse-light uk-section uk-padding-remove-vertical" tm-header-transparent-noplaceholder>
+    <div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+      <div class="uk-width-1-1">
+        <div class="uk-margin uk-text-left" uk-slideshow="ratio: false; animation: fade;">
+          <div class="uk-position-relative">
+            <div class="uk-slideshow-items" uk-height-viewport="offset-top: true; min: 300;">
+              <div class="el-item uk-inverse-light">
+                <Picture
+                  src={hero}
+                  alt="Gitarrenunterricht"
+                  class="el-image"
+                  widths={[768, 1024, 1366, 1600, 1920, 2560]}
+                  sizes="(max-aspect-ratio: 2560/1703) 150vh"
+                  formats={['webp']}
+                  loading="eager"
+                  fetchpriority="high"
+                  uk-cover=""
+                />
+                <div class="uk-position-cover" style="background-color: rgba(0, 0, 0, 0.2);"></div>
+                <div class="uk-position-cover uk-flex uk-container uk-section uk-flex-left uk-flex-middle">
+                  <div class="el-overlay uk-panel uk-width-xlarge uk-light uk-margin-remove-first-child">
+                    <h1 class="el-title uk-margin-top uk-margin-remove-bottom" uk-slideshow-parallax="y: 200,0,-200; easing: 0">
+                      Dein Gitarrenunterricht in Taunusstein &amp; Wiesbaden
+                    </h1>
+                    <div class="el-content uk-panel uk-margin-top" uk-slideshow-parallax="y: 200,0,-200; easing: 0">
+                      <p>Hallo, ich bin Erik! Schön, dass Du auf meine Homepage gestoßen bist und etwas über mich und meinen Musik- und Gitarrenunterricht erfahren möchtest.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="uk-position-bottom-center uk-position-medium uk-visible@s uk-light" uk-inverse>
+              <ul class="el-nav uk-slideshow-nav uk-dotnav uk-flex-center" uk-margin>
+                <li uk-slideshow-item="0"><a href="#">Dein Gitarrenunterricht in Taunusstein &amp; Wiesbaden</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leistungen -->
+  <div class="uk-section-default uk-position-relative">
+    <div
+      class="uk-background-norepeat uk-background-center-center uk-section uk-section-large"
+      style="background-size: 500px 500px;"
+      data-src={signet.src}
+      uk-img
+    >
+      <div class="uk-position-cover" style="background-color: rgba(255, 255, 255, 0.95);"></div>
+      <div class="uk-container uk-container-large uk-position-relative">
+        <div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+          <div class="uk-grid-item-match uk-flex-middle uk-width-1-1">
+            <div class="uk-panel uk-width-1-1">
+              <h2 class="uk-margin-remove-bottom uk-width-xlarge uk-margin-auto uk-text-center">
+                Meine Leistungen zum Musik- und Gitarrenunterricht im Überblick
+              </h2>
+              <ul class="uk-list uk-width-xlarge uk-margin-auto">
+                {leistungen.map((leistung) => (
+                  <li class="el-item">
+                    <div class="uk-grid uk-grid-small uk-child-width-expand uk-flex-nowrap uk-flex-middle">
+                      <div class="uk-width-auto">
+                        <span class="uk-text-emphasis el-image" uk-icon="icon: check;"></span>
+                      </div>
+                      <div>
+                        <div class="el-content uk-panel uk-h4">{leistung}</div>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instrumente -->
+  <div class="uk-section-muted uk-section uk-section-large">
+    <div class="uk-container">
+      <div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+        <div class="uk-width-1-1">
+          <h2 class="uk-text-center">Die Instrumente</h2>
+        </div>
+      </div>
+      <div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+        <div class="uk-width-1-1">
+          <div class="uk-slider-container uk-margin" uk-slider>
+            <div class="uk-position-relative">
+              <div class="uk-slider-items uk-grid">
+                {instrumente.map((instrument) => (
+                  <div class="uk-width-1-1 uk-width-1-1@m uk-flex">
+                    <div class="el-item uk-width-1-1 uk-panel">
+                      <div class="uk-flex-middle" uk-grid>
+                        <div class="uk-width-1-2@m">
+                          <Picture
+                            src={instrument.bild}
+                            alt={instrument.alt}
+                            class="el-image"
+                            width={1000}
+                            height={700}
+                            fit="cover"
+                            widths={[768, 1000, 1366, 1600, 2000]}
+                            sizes="(min-width: 1000px) 1000px"
+                            formats={['webp']}
+                          />
+                        </div>
+                        <div class="uk-width-expand uk-margin-remove-first-child">
+                          <h3 class="el-title uk-margin-top uk-margin-remove-bottom">{instrument.titel}</h3>
+                          <div class="el-content uk-panel uk-margin-top">
+                            {instrument.text.map((absatz) => <p>{absatz}</p>)}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="uk-margin-top" uk-inverse>
+              <ul class="el-nav uk-slider-nav uk-dotnav uk-flex-center" uk-margin></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="uk-section-primary uk-section">
+    <div class="uk-container">
+      <div class="uk-grid-margin uk-grid tm-grid-expand uk-child-width-1-1">
+        <div class="uk-width-1-1">
+          <div class="uk-h3 uk-text-center">Überzeugt? Na dann, los geht´s!</div>
+          <div class="uk-margin uk-text-center">
+            <a class="el-content uk-button uk-button-default" href="/gitarre-lernen-taunusstein/">Probestunde vereinbaren</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

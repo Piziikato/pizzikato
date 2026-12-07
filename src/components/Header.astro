@@ -1,0 +1,110 @@
+---
+import { navigation } from '../data/site';
+import logoOrange from '../assets/pizzikato_logo_orange.svg';
+import logoWeiss from '../assets/pizzikato_logo_weiss.svg';
+
+interface Props {
+  /** Header liegt transparent über einem Bild (Startseite, Kontakt). */
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+const current = Astro.url.pathname;
+const isActive = (href: string) => href === current;
+---
+
+<header
+  class:list={['tm-header-mobile uk-hidden@m', { 'tm-header-overlay': transparent }]}
+  uk-header={transparent ? '' : undefined}
+  uk-inverse={transparent ? 'target: .uk-navbar-container; sel-active: .uk-navbar-transparent' : undefined}
+>
+  <div
+    uk-sticky
+    show-on-up
+    animation="uk-animation-slide-top"
+    cls-active="uk-navbar-sticky"
+    sel-target=".uk-navbar-container"
+    cls-inactive={transparent ? 'uk-navbar-transparent' : undefined}
+    tm-section-start={transparent ? '' : undefined}
+  >
+    <div class="uk-navbar-container">
+      <div class="uk-container uk-container-expand">
+        <nav
+          class="uk-navbar"
+          uk-navbar='{"align":"left","container":".tm-header-mobile > [uk-sticky]","boundary":".tm-header-mobile .uk-navbar-container"}'
+        >
+          <div class="uk-navbar-left">
+            <a uk-toggle href="#tm-dialog-mobile" class="uk-navbar-toggle" aria-controls="tm-dialog-mobile" aria-label="Menü öffnen">
+              <div uk-navbar-toggle-icon></div>
+            </a>
+          </div>
+          <div class="uk-navbar-center">
+            <a href="/" aria-label="Zurück zur Startseite" class="uk-logo uk-navbar-item">
+              <img src={logoOrange.src} width="150" height="30" alt="" />
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div id="tm-dialog-mobile" class="uk-modal uk-modal-full" uk-modal>
+    <div class="uk-modal-dialog uk-flex">
+      <button
+        class="uk-modal-close-full uk-close-large"
+        type="button"
+        uk-close
+        aria-label="Menü schließen"
+        uk-toggle="cls: uk-modal-close-full uk-close-large uk-modal-close-default; mode: media; media: @s"
+      ></button>
+      <div
+        class="uk-modal-body uk-padding-large uk-margin-auto uk-flex uk-flex-column uk-box-sizing-content uk-width-auto@s"
+        uk-height-viewport
+        uk-toggle='{"cls":"uk-padding-large","mode":"media","media":"@s"}'
+      >
+        <div class="uk-margin-auto-vertical uk-text-center">
+          <div class="uk-panel widget widget_nav_menu">
+            <ul class="uk-nav uk-nav-primary uk-nav-divider uk-nav-center">
+              {navigation.map((item) => (
+                <li class:list={{ 'uk-active': isActive(item.href) }}>
+                  <a href={item.href} target={item.external ? '_blank' : undefined}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<header
+  class:list={['tm-header uk-visible@m', { 'tm-header-overlay': transparent }]}
+  uk-header={transparent ? '' : undefined}
+  uk-inverse={transparent ? 'target: .uk-navbar-container, .tm-headerbar; sel-active: .uk-navbar-transparent, .tm-headerbar' : undefined}
+>
+  <div class:list={['uk-navbar-container', { 'uk-navbar-transparent': transparent }]}>
+    <div class="uk-container">
+      <nav
+        class="uk-navbar"
+        uk-navbar='{"align":"left","container":".tm-header","boundary":".tm-header .uk-navbar-container"}'
+      >
+        <div class="uk-navbar-left">
+          <a href="/" aria-label="Zurück zur Startseite" class="uk-logo uk-navbar-item">
+            <img src={logoOrange.src} width="200" height="40" alt="" />
+            <img class="uk-logo-inverse" src={logoWeiss.src} width="200" height="40" alt="" />
+          </a>
+        </div>
+        <div class="uk-navbar-right">
+          <ul class="uk-navbar-nav">
+            {navigation.map((item) => (
+              <li class:list={{ 'uk-active': isActive(item.href) }}>
+                <a href={item.href} target={item.external ? '_blank' : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>

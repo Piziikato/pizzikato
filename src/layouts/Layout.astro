@@ -1,0 +1,104 @@
+---
+import '../styles/theme.css';
+import '../styles/custom.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, contact } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Header transparent über dem ersten Abschnitt (Bild-Header). */
+  transparentHeader?: boolean;
+}
+
+const { title, description, transparentHeader = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(site.ogImage, site.url).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'MusicSchool',
+      '@id': `${site.url}/#organization`,
+      name: site.name,
+      url: `${site.url}/`,
+      logo: ogImage,
+      email: contact.email,
+      telephone: '+491631588892',
+      founder: { '@type': 'Person', name: contact.name },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: contact.street,
+        postalCode: '65232',
+        addressLocality: 'Taunusstein',
+        addressCountry: 'DE',
+      },
+      areaServed: ['Taunusstein', 'Wiesbaden'],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'de-DE',
+      isPartOf: { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="de-DE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="180" />
+    <meta property="og:image:height" content="180" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.png" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+    <!-- UIkit 3.25 (MIT) + Icon-Set und Header-Logik des bisherigen Themes -->
+    <script is:inline src="/js/uikit.min.js"></script>
+    <script is:inline src="/js/uikit-icons-nioh-studio.min.js"></script>
+    <script is:inline src="/js/theme.js"></script>
+  </head>
+  <body>
+    <div class="uk-hidden-visually uk-notification uk-notification-top-left uk-width-auto">
+      <div class="uk-notification-message">
+        <a href="#tm-main" class="uk-link-reset">Zum Hauptinhalt springen</a>
+      </div>
+    </div>
+
+    <div class="tm-page">
+      <Header transparent={transparentHeader} />
+      <main id="tm-main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

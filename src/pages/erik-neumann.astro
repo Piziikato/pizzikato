@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import portrait from '../assets/images/erik-neumann.jpg';
+---
+
+<Layout
+  title="Erik Neumann, Musik- und Gitarrenlehrer in Taunusstein"
+  description="Erik Neumann ist ein professionell ausgebildeter Gitarrenlehrer und Musiker mit über 10 Jahren Erfahrung."
+>
+  <div class="uk-section-default uk-section uk-section-large" uk-scrollspy="target: [uk-scrollspy-class]; cls: uk-animation-slide-left-medium; delay: 200;">
+    <div class="uk-container uk-container-large">
+      <div class="uk-grid-margin-large uk-grid tm-grid-expand uk-grid-large" uk-grid>
+        <div class="uk-width-1-2@m">
+          <div class="uk-text-left@m uk-text-center" uk-scrollspy-class>
+            <Picture
+              src={portrait}
+              alt="Erik Neumann"
+              class="el-image"
+              width={600}
+              height={700}
+              fit="cover"
+              widths={[600, 768, 1024, 1200]}
+              sizes="(min-width: 600px) 600px"
+              formats={['webp']}
+              loading="eager"
+            />
+          </div>
+        </div>
+        <div class="uk-grid-item-match uk-flex-middle uk-width-1-2@m">
+          <div class="uk-panel uk-width-1-1">
+            <div class="uk-h6 uk-text-primary uk-margin-small" uk-scrollspy-class>Über mich</div>
+            <h1 class="uk-heading-medium uk-margin-remove-top uk-text-left" uk-scrollspy-class>Erik Neumann</h1>
+            <div class="uk-panel uk-text-large uk-margin-large uk-width-2xlarge" uk-scrollspy-class>
+              Schon mit zwei Jahren erfüllte Musik meinen Alltag, sei es durch das Hören, Singen oder Spielen, vor allem auf der Gitarre. Meine erste Erfahrung mit einem Musikunterricht durfte ich dann schon früh in der musikalischen Früherziehung und etwas später einem Instrumenten-Schnupperkurs der Musikschule sammeln. Dabei wurde mir die Leidenschaft zur Musik spielerisch, mit einigen Instrumenten untermauert, nahegebracht. In dieser Zeit hatte ich unter anderem, im Rahmen des Kurses, Gitarrenunterricht, bei dem ich mich letztendlich dafür entschied, dabei zu bleiben. Mit sieben Jahren bekam ich dann meinen ersten Gitarrenlehrer.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="uk-section-muted uk-section">
+    <div class="uk-container">
+      <div class="uk-grid-margin uk-grid tm-grid-expand" uk-grid>
+        <div class="uk-width-2-3@m">
+          <h2 class="uk-h3">Und damit startete meine persönliche musikalische Reise</h2>
+          <div class="uk-panel uk-margin">
+            <p>Mit 12 Jahren entschloss ich mich dazu, ein zweites Instrument zu erlernen und da ich sehr gerne im schulischen Streichorchester mitwirken wollte, fiel meine Wahl auf das Cello, was ich dann 4 Jahre im Instrumentalunterricht einer Musikschule erlernte.</p>
+            <p>Ich fand soviel Gefallen an der Musik und dem Erlernen meiner Instrumente, dass ich mit 16 Jahren ein Aufbaustudium am Peter-Cornelius-Konservatorium in Mainz startete und mit 18 Jahren anschließend mein Musikstudium mit dem Hauptfach Gitarre und dem Nebenfach Cello startete, welches ich im September 2019 als staatlich geprüfter Musiklehrer beendete.</p>
+            <p>Doch mit meiner Faszination für Musik stehe ich wohl nicht alleine da, sonst würdest Du dies alles hier wahrscheinlich nicht lesen 🙂</p>
+            <p>Aber schon seit Beginn der Menschheit spielt Musik eine große Rolle und auch schon seit dieser Zeit werden damit verschiedene Emotionen ausgedrückt und bei Zuhörern auch hervorgerufen. Weiterhin dient es selbstverständlich auch als Begleitung für Gesang im privaten und öffentlichen Gebrauch.</p>
+            <p>Mein Wunsch ist es, diese Sprache der Musik weiterzugeben, da sie einen großen Freiraum bietet, sich selbst zu entfalten und seiner Kreativität freien Raum zu lassen.</p>
+            <p>Jeder ist willkommen, dies auszuprobieren! Alter, Kenntnisstand und Lerntempo spielen dabei keine Rolle, da die Förderung auf Individualität abzielt.</p>
+            <p>Ich unterstütze und helfe jedem dabei, die Musik für sich zu entdecken. Dabei erkenne ich Begabungen frühzeitig und bereite den Schüler bei Wunsch auf ein potentielles Studium vor.</p>
+            <p>Ich lege Wert auf technische und musikalische Genauigkeit, damit diese spezielle Erfahrung (das Erlernen eines Instruments) für einen Jeden zu etwas ganz Besonderem wird, denn nur wer technische Perfektion mit großen Gefühlen paaren kann, wird es zur Meisterschaft im Musizieren bringen und das ist mein vorrangiges Ziel: Meister der Musik hervorzubringen.</p>
+            <p><strong>Dafür steht PIZZIKATO!</strong></p>
+          </div>
+        </div>
+        <div class="uk-grid-item-match uk-width-1-3@m">
+          <div class="uk-tile-primary uk-tile uk-flex uk-flex-middle">
+            <div class="uk-panel uk-width-1-1">
+              <div class="uk-panel uk-margin">
+                <p>Lobt den Herrn mit allen Instrumenten!</p>
+                <p>Halleluja – lobt den HERRN! Lobt Gott in seinem Heiligtum, lobt ihn, den Mächtigen im Himmel!</p>
+                <p>Lobt ihn für seine gewaltigen Taten, lobt ihn, denn seine Größe ist unermesslich!</p>
+                <p>Lobt ihn mit Posaunen, lobt ihn mit Harfe und Laute!</p>
+                <p>Lobt ihn mit Tamburin und Tanz, lobt ihn mit Saitenspiel und Flötenklang!</p>
+                <p>Lobt ihn mit Zimbelschall, lobt ihn mit Paukenschlag!</p>
+                <p>Alles, was lebt, lobe den HERRN! Lobt den HERRN. Halleluja!</p>
+              </div>
+              <div class="uk-h6">Die Bibel, Psalm 150</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
