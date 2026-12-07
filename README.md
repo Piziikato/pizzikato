@@ -36,23 +36,38 @@ npm run preview   # gebaute Seite ansehen
 
 ## Gutschein-Formular
 
-Die bisherige Seite hat das Formular per WordPress-Plugin verschickt. Für die statische Seite wird [Web3Forms](https://web3forms.com) genutzt (kostenlos, keine eigene Serverlogik):
+Das Formular schickt die Bestellung an `public/api/gutschein.php`. Das kleine PHP-Skript läuft auf dem IONOS-Webspace und verschickt über das Postfach **noreply@pizzikato.de** (SMTP `smtp.ionos.de`, Port 587):
 
-1. Auf web3forms.com mit `info@pizzikato.de` einen Access Key erzeugen.
-2. Im GitHub-Repo unter *Settings → Secrets and variables → Actions → Variables* eine Variable `PUBLIC_WEB3FORMS_KEY` mit dem Key anlegen.
-3. Lokal optional eine Datei `.env` mit `PUBLIC_WEB3FORMS_KEY=…` anlegen.
+1. die Bestellung an **info@pizzikato.de** – „Antworten“ geht direkt an den Besteller,
+2. eine Eingangsbestätigung an den Besteller.
 
-Solange kein Key gesetzt ist, öffnet „Gutschein kaufen“ das E-Mail-Programm des Besuchers mit einer vorausgefüllten Bestellung an info@pizzikato.de.
+Spam-Schutz: unsichtbares Honeypot-Feld und Annahme nur von `https://pizzikato.de` bzw. Subdomains. Für den Mailversand wird [PHPMailer](https://github.com/PHPMailer/PHPMailer) genutzt (`server/composer.json`); die Abhängigkeiten und die Zugangsdaten (`api/config.php`, Vorlage: `server/config.example.php`) erzeugt das Deployment – sie liegen nicht im Repository.
 
-## Veröffentlichung (GitHub Pages)
+Voraussetzung bei IONOS: PHP 8.1 oder neuer für den Webspace (*Hosting → PHP-Version*).
 
-Repository: [Piziikato/piziikato.github.io](https://github.com/Piziikato/piziikato.github.io). Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und veröffentlicht sie auf GitHub Pages – bis zur Domain-Umstellung unter https://piziikato.github.io/.
+## Veröffentlichung (IONOS)
 
-Noch einzurichten:
+Repository: [Piziikato/pizzikato](https://github.com/Piziikato/pizzikato). Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und lädt **nur das Ergebnis** (`dist/`: HTML, CSS, Bilder, PDF, PHP-Skript) per SFTP in einen eigenen Ordner auf dem IONOS-Webspace. Der Ordner wird dabei gespiegelt, d. h. Dateien, die es im Build nicht mehr gibt, werden dort gelöscht.
 
-1. Unter *Settings → Pages → Custom domain* `pizzikato.de` eintragen (die Datei `public/CNAME` ist bereits vorhanden) und „Enforce HTTPS“ aktivieren.
-2. Beim Domain-Anbieter (bisher IONOS) die DNS-Einträge umstellen:
-   - `A`-Records für `pizzikato.de`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` für `www`: `piziikato.github.io`
+### Einmalig einrichten
 
-E-Mail-Einträge (MX) beim Domain-Anbieter dabei **nicht** ändern, sonst funktioniert info@pizzikato.de nicht mehr.
+1. **SFTP-Zugang** bei IONOS nachschauen: *Hosting → SFTP & SSH* (Server, Benutzername, Passwort).
+2. Im GitHub-Repo unter *Settings → Secrets and variables → Actions* anlegen:
+
+   | Art | Name | Wert |
+   | --- | --- | --- |
+   | Variable | `IONOS_SFTP_HOST` | SFTP-Server, z. B. `access-123456789.webspace-host.com` |
+   | Variable | `IONOS_SFTP_USER` | SFTP-Benutzername |
+   | Variable | `IONOS_SFTP_PATH` | Zielordner, z. B. `/pizzikato-astro` – **nie** `/` |
+   | Secret | `IONOS_SFTP_PASSWORD` | SFTP-Passwort |
+   | Secret | `SMTP_PASSWORD` | Passwort des Postfachs noreply@pizzikato.de |
+
+   Sobald `IONOS_SFTP_HOST` gesetzt ist, läuft das Deployment bei jedem Push (oder manuell unter *Actions → Deploy zu IONOS → Run workflow*).
+3. **Testen:** Bei IONOS eine Subdomain (z. B. `neu.pizzikato.de`) anlegen und auf den Zielordner zeigen lassen. Dort lässt sich alles inkl. Formular prüfen, während die alte Seite noch läuft.
+4. **Umschalten:** Unter *Domains & SSL → pizzikato.de → Ziel* den Webspace-Ordner auf den Zielordner (`/pizzikato-astro`) ändern. Dasselbe für `www.pizzikato.de`. Die alte WordPress-Installation bleibt im alten Ordner liegen und kann nach erfolgreicher Umstellung gelöscht werden (vorher Backup).
+
+E-Mail-Postfächer und MX-Einträge sind davon nicht betroffen.
+
+### Apache-Konfiguration
+
+`public/.htaccess` leitet auf `https://pizzikato.de` (ohne www) um, liefert `404.html` für unbekannte Seiten, setzt Cache- und Sicherheits-Header und leitet alte WordPress-Adressen weiter.

@@ -32,11 +32,8 @@ export const footerLinks = [
   { label: 'Datenschutz', href: '/datenschutzerklaerung/' },
 ];
 
-// Gutschein-Formular: Versand über Web3Forms (https://web3forms.com, kostenlos).
-// Den Access Key bekommt man dort durch Eingabe der Empfänger-E-Mail-Adresse.
-// Er ist öffentlich (steht ohnehin im HTML) und darf daher hier stehen.
+// Gutschein-Formular: wird von public/api/gutschein.php auf dem IONOS-Webspace
+// verarbeitet und über noreply@pizzikato.de verschickt (siehe README).
 export const gutscheinForm = {
-  endpoint: 'https://api.web3forms.com/submit',
-  accessKey: import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '',
-  subject: 'Neue Gutschein-Bestellung über pizzikato.de',
+  endpoint: '/api/gutschein.php',
 };

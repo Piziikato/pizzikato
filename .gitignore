@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 # Claude Code (lokal)
 .claude/
+
+# Server: Abhängigkeiten und Zugangsdaten
+server/vendor/
+public/api/vendor/
+public/api/config.php

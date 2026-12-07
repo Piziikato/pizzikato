@@ -1,7 +1,5 @@
 ---
-// Gutschein-Bestellformular.
-// Versand über Web3Forms, sobald PUBLIC_WEB3FORMS_KEY gesetzt ist (siehe README).
-// Ohne Key öffnet das Formular stattdessen das E-Mail-Programm mit vorausgefüllter Nachricht.
+// Gutschein-Bestellformular. Versand über public/api/gutschein.php (IONOS, PHP).
 import { contact, gutscheinForm } from '../data/site';
 
 const field = (name: string, placeholder: string, type = 'text', required = true) => ({ name, placeholder, type, required });
@@ -13,12 +11,13 @@ const field = (name: string, placeholder: string, type = 'text', required = true
   method="POST"
   class="uk-margin"
   id="gutschein-form"
-  data-access-key={gutscheinForm.accessKey}
   data-mail={contact.email}
 >
-  <input type="hidden" name="subject" value={gutscheinForm.subject} />
-  <input type="hidden" name="from_name" value="pizzikato.de" />
-  <input type="checkbox" name="botcheck" class="uk-hidden" tabindex="-1" autocomplete="off" />
+  <!-- Honeypot gegen Spam-Bots: für Menschen unsichtbar, muss leer bleiben -->
+  <div class="uk-hidden" aria-hidden="true">
+    <label for="website">Website</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
 
   <div class="uk-grid-margin uk-grid tm-grid-expand uk-grid-divider" uk-grid>
     <div class="uk-grid-item-match uk-flex-middle uk-width-1-2@m">
@@ -138,35 +137,19 @@ const field = (name: string, placeholder: string, type = 'text', required = true
       return;
     }
 
-    const data = new FormData(form);
-    const stunden = form.querySelector<HTMLInputElement>('input[name="Stunden"]:checked');
-    data.set('Stunden', `${stunden?.dataset.label} (${stunden?.value},00 EUR)`);
-    const accessKey = form.dataset.accessKey;
-
-    // Ohne Web3Forms-Key: E-Mail-Programm mit vorausgefüllter Bestellung öffnen
-    if (!accessKey) {
-      const lines = ['Name', 'Namerechnung', 'Strasserechnung', 'PLZRechnung', 'Ortrechnung', 'Email', 'Telefon', 'Stunden', 'Nachricht']
-        .map((key) => `${key}: ${data.get(key) ?? ''}`)
-        .join('\n');
-      window.location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(String(data.get('subject')))}&body=${encodeURIComponent(lines)}`;
-      return;
-    }
-
-    data.set('access_key', accessKey);
-    data.set('replyto', String(data.get('Email') ?? ''));
     if (button) button.disabled = true;
     try {
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: data,
+        body: new FormData(form),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.message);
       form.reset();
-      showStatus('Vielen Dank! Deine Bestellung ist bei uns eingegangen. Wir melden uns in Kürze bei Dir.', 'success');
+      showStatus('Vielen Dank! Deine Bestellung ist bei uns eingegangen. Du erhältst in Kürze eine Bestätigung per E-Mail.', 'success');
     } catch {
-      showStatus('Leider ist beim Senden ein Fehler aufgetreten. Bitte versuche es erneut oder schreibe uns direkt an info@pizzikato.de.', 'danger');
+      showStatus(`Leider ist beim Senden ein Fehler aufgetreten. Bitte versuche es erneut oder schreibe uns direkt an ${form.dataset.mail}.`, 'danger');
     } finally {
       if (button) button.disabled = false;
     }

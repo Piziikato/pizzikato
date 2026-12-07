@@ -1,0 +1,5 @@
+# Nur gutschein.php ist von außen aufrufbar
+<FilesMatch "^(?!gutschein\.php$).*">
+  Require all denied
+</FilesMatch>
+Options -Indexes

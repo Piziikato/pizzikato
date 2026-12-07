@@ -1,0 +1,30 @@
+# pizzikato.de – Apache-Konfiguration für den IONOS-Webspace
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Immer HTTPS und ohne www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://pizzikato.de%{REQUEST_URI} [L,R=301]
+
+# Alte Adressen der WordPress-Seite
+RewriteRule ^wp-content/uploads/2022/12/Anmeldung-Schulordnung-PIZZIKATO\.pdf$ /wp-content/uploads/2026/01/Anmeldung-Schulordnung-PIZZIKATO_01_26.pdf [L,R=301]
+RewriteRule ^(feed|comments/feed)/?$ / [L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Dateien mit Hash im Namen ändern sich nie
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>

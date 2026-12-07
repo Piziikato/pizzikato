@@ -1,4 +1,4 @@
-name: Deploy auf GitHub Pages
+name: Deploy zu IONOS
 
 on:
   push:
@@ -8,38 +8,70 @@ on:
   schedule:
     - cron: '0 3 1 1 *'
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    # Läuft erst, wenn die IONOS-Zugangsdaten im Repository hinterlegt sind (siehe README)
+    if: vars.IONOS_SFTP_HOST != ''
     steps:
       - uses: actions/checkout@v7
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm run build
-        env:
-          PUBLIC_WEB3FORMS_KEY: ${{ vars.PUBLIC_WEB3FORMS_KEY }}
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Website bauen
+        run: |
+          npm ci
+          npm run build
+
+      - name: PHP-Abhängigkeiten für das Gutschein-Formular
+        run: |
+          composer install --working-dir=server --no-dev --no-interaction --optimize-autoloader
+          cp -R server/vendor dist/api/vendor
+
+      - name: Zugangsdaten für den Mailversand schreiben
+        env:
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: |
+          php -r '
+            $config = [
+              "smtp_host" => "smtp.ionos.de",
+              "smtp_port" => 587,
+              "smtp_user" => "noreply@pizzikato.de",
+              "smtp_password" => getenv("SMTP_PASSWORD"),
+              "from_email" => "noreply@pizzikato.de",
+              "from_name" => "pizzikato",
+              "to_email" => "info@pizzikato.de",
+            ];
+            file_put_contents("dist/api/config.php", "<?php\nreturn " . var_export($config, true) . ";\n");
+          '
+
+      - name: Zielordner prüfen
+        env:
+          TARGET: ${{ vars.IONOS_SFTP_PATH }}
+        run: |
+          # Schutz: niemals ins Wurzelverzeichnis des Webspace spiegeln (dort liegen ggf. andere Daten)
+          case "$TARGET" in
+            ""|"/"|"."|"./") echo "IONOS_SFTP_PATH muss ein eigener Unterordner sein, z. B. /pizzikato-astro"; exit 1 ;;
+          esac
+
+      - name: Per SFTP zu IONOS hochladen
+        env:
+          SFTP_HOST: ${{ vars.IONOS_SFTP_HOST }}
+          SFTP_USER: ${{ vars.IONOS_SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+          TARGET: ${{ vars.IONOS_SFTP_PATH }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -u "$SFTP_USER,$SFTP_PASSWORD" "sftp://$SFTP_HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            mkdir -p $TARGET;
+            mirror --reverse --delete --verbose --parallel=4 dist/ $TARGET/;
+            bye"

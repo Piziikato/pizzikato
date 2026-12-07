@@ -1,0 +1,13 @@
+{
+  "name": "pizzikato/server",
+  "description": "Serverseitiger Versand des Gutschein-Formulars (läuft auf dem IONOS-Webspace)",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^7.5"
+  },
+  "config": {
+    "vendor-dir": "vendor",
+    "optimize-autoloader": true
+  }
+}
