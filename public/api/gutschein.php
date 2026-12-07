@@ -40,6 +40,7 @@ if (!is_file($configFile) || !is_file($autoload)) {
 }
 $config = require $configFile;
 require $autoload;
+require __DIR__ . '/mail-template.php';
 
 // Nur Anfragen von der eigenen Website annehmen (sofern der Browser einen Origin mitsendet)
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -120,13 +121,26 @@ if ($daten['Nachricht'] !== '') {
     $uebersicht .= "\n\nNachricht:\n" . $daten['Nachricht'];
 }
 
+$logo = __DIR__ . '/assets/pizzikato-logo.png';
+$telefonHtml = 'ruf uns an: <a href="tel:+491631588892" style="color:' . MAIL_GOLD . ';text-decoration:none;">+49163 1588892</a>';
+
 try {
     // 1. Bestellung an pizzikato
     $bestellung = mailer($config);
     $bestellung->addAddress($config['to_email']);
     $bestellung->addReplyTo($daten['E-Mail'], $daten['Name']);
     $bestellung->Subject = 'Neue Gutschein-Bestellung: ' . $daten['Stunden'] . ' für ' . $daten['Gutschein für'];
-    $bestellung->Body = "Über pizzikato.de ist eine neue Gutschein-Bestellung eingegangen.\n\n"
+    $bestellung->isHTML(true);
+    $bestellung->addEmbeddedImage($logo, 'logo', 'pizzikato-logo.png');
+    $bestellung->Body = renderMail([
+        'preheader' => $daten['Stunden'] . ' für ' . $daten['Gutschein für'] . ', bestellt von ' . $daten['Name'],
+        'heading' => 'Neue Gutschein-Bestellung',
+        'intro' => 'Über pizzikato.de ist eine neue Gutschein-Bestellung eingegangen.',
+        'daten' => $daten,
+        'button' => ['label' => 'Besteller antworten', 'href' => 'mailto:' . $daten['E-Mail']],
+        'outro' => '<span style="color:' . MAIL_MUTED . ';font-size:13px;">Tipp: Ein Klick auf „Antworten“ schreibt ebenfalls direkt an den Besteller.</span>',
+    ]);
+    $bestellung->AltBody = "Über pizzikato.de ist eine neue Gutschein-Bestellung eingegangen.\n\n"
         . $uebersicht
         . "\n\nAuf diese E-Mail antworten, um dem Besteller direkt zu schreiben.";
     $bestellung->send();
@@ -141,7 +155,19 @@ try {
     $bestaetigung->addAddress($daten['E-Mail'], $daten['Name']);
     $bestaetigung->addReplyTo($config['to_email'], 'pizzikato');
     $bestaetigung->Subject = 'Deine Gutschein-Bestellung bei pizzikato';
-    $bestaetigung->Body = "Hallo {$daten['Name']},\n\n"
+    $bestaetigung->isHTML(true);
+    $bestaetigung->addEmbeddedImage($logo, 'logo', 'pizzikato-logo.png');
+    $bestaetigung->Body = renderMail([
+        'preheader' => 'Vielen Dank für Deine Bestellung – hier eine Übersicht Deiner Angaben.',
+        'heading' => 'Vielen Dank für Deine Bestellung',
+        'intro' => 'Hallo ' . e($daten['Name']) . ',<br><br>vielen Dank für Deine Gutschein-Bestellung! Wir haben folgende Angaben erhalten:',
+        'daten' => $daten,
+        'outro' => 'Du erhältst in Kürze eine Rechnung. Sobald der Betrag auf unserem Konto eingegangen ist, '
+            . 'schicken wir Dir den Gutschein per Post zu.<br><br>'
+            . 'Bei Fragen antworte einfach auf diese E-Mail oder ' . $telefonHtml . '.<br><br>'
+            . 'Viele Grüße<br><strong>Erik Neumann</strong>',
+    ]);
+    $bestaetigung->AltBody = "Hallo {$daten['Name']},\n\n"
         . "vielen Dank für Deine Gutschein-Bestellung! Wir haben folgende Angaben erhalten:\n\n"
         . $uebersicht . "\n\n"
         . "Du erhältst in Kürze eine Rechnung. Sobald der Betrag auf unserem Konto eingegangen ist, "
