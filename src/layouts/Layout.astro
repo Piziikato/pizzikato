@@ -85,6 +85,15 @@ const schema = {
     <script is:inline src="/js/uikit.min.js"></script>
     <script is:inline src="/js/uikit-icons-nioh-studio.min.js"></script>
     <script is:inline src="/js/theme.js"></script>
+
+    <!-- Scroll-Animationen (GSAP): Inhalte bis zum Einblenden verstecken, aber nie dauerhaft -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement;
+        root.classList.add('js-motion');
+        setTimeout(() => root.classList.contains('motion-ready') || root.classList.remove('js-motion'), 3000);
+      }
+    </script>
   </head>
   <body>
     <div class="uk-hidden-visually uk-notification uk-notification-top-left uk-width-auto">
@@ -94,11 +103,21 @@ const schema = {
     </div>
 
     <div class="tm-page">
+      <!-- Der Header liegt außerhalb des Smooth-Scroll-Bereichs, damit die Sticky-Navigation fixiert bleiben kann -->
       <Header transparent={transparentHeader} />
-      <main id="tm-main">
-        <slot />
-      </main>
-      <Footer />
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          {!transparentHeader && <div class="tm-header-spacer" aria-hidden="true"></div>}
+          <main id="tm-main">
+            <slot />
+          </main>
+          <Footer />
+        </div>
+      </div>
     </div>
+
+    <script>
+      import '../scripts/scroll';
+    </script>
   </body>
 </html>

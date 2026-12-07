@@ -23,3 +23,27 @@
     overflow-wrap: break-word;
   }
 }
+
+/* Header außerhalb des Smooth-Scroll-Bereichs (siehe src/scripts/scroll.ts) */
+.tm-page > header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 980;
+}
+
+/* Platz für den Header auf Seiten ohne Titelbild */
+.tm-header-spacer {
+  height: var(--tm-header-height, 80px);
+}
+@media (min-width: 960px) {
+  .tm-header-spacer {
+    height: var(--tm-header-height, 144px);
+  }
+}
+
+/* Bis GSAP startet, Inhalt kurz zurückhalten, damit nichts aufblitzt (Fallback nach 3 s) */
+.js-motion:not(.motion-ready) main {
+  visibility: hidden;
+}
