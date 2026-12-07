@@ -46,14 +46,13 @@ Solange kein Key gesetzt ist, öffnet „Gutschein kaufen“ das E-Mail-Programm
 
 ## Veröffentlichung (GitHub Pages)
 
-Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und veröffentlicht sie auf GitHub Pages.
+Repository: [Piziikato/piziikato.github.io](https://github.com/Piziikato/piziikato.github.io). Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und veröffentlicht sie auf GitHub Pages – bis zur Domain-Umstellung unter https://piziikato.github.io/.
 
-Einmalig einzurichten:
+Noch einzurichten:
 
-1. Im Repo unter *Settings → Pages* als Quelle **GitHub Actions** wählen.
-2. Unter *Settings → Pages → Custom domain* `pizzikato.de` eintragen (die Datei `public/CNAME` ist bereits vorhanden) und „Enforce HTTPS“ aktivieren.
-3. Beim Domain-Anbieter (bisher IONOS) die DNS-Einträge umstellen:
+1. Unter *Settings → Pages → Custom domain* `pizzikato.de` eintragen (die Datei `public/CNAME` ist bereits vorhanden) und „Enforce HTTPS“ aktivieren.
+2. Beim Domain-Anbieter (bisher IONOS) die DNS-Einträge umstellen:
    - `A`-Records für `pizzikato.de`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` für `www`: `<github-benutzername>.github.io`
+   - `CNAME` für `www`: `piziikato.github.io`
 
 E-Mail-Einträge (MX) beim Domain-Anbieter dabei **nicht** ändern, sonst funktioniert info@pizzikato.de nicht mehr.
