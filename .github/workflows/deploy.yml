@@ -62,7 +62,7 @@ jobs:
           fi
           # Schutz: niemals ins Wurzelverzeichnis des Webspace spiegeln (dort liegen ggf. andere Daten)
           case "$TARGET" in
-            ""|"/"|"."|"./") echo "IONOS_SFTP_PATH muss ein eigener Unterordner sein, z. B. /pizzikato-astro"; exit 1 ;;
+            ""|"/"|"."|"./") echo "IONOS_SFTP_PATH muss ein eigener Unterordner sein, z. B. /pizzikato_gh"; exit 1 ;;
           esac
 
       - name: Per SFTP zu IONOS hochladen
