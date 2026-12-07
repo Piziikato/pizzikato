@@ -56,13 +56,13 @@ Repository: [Piziikato/pizzikato](https://github.com/Piziikato/pizzikato). Jeder
 
    | Art | Name | Wert |
    | --- | --- | --- |
-   | Variable | `IONOS_SFTP_HOST` | SFTP-Server, z. B. `access-123456789.webspace-host.com` |
-   | Variable | `IONOS_SFTP_USER` | SFTP-Benutzername |
+   | Secret | `IONOS_SFTP_HOST` | SFTP-Server, z. B. `access-123456789.webspace-host.com` |
+   | Secret | `IONOS_SFTP_USER` | SFTP-Benutzername |
    | Variable | `IONOS_SFTP_PATH` | Zielordner, z. B. `/pizzikato-astro` – **nie** `/` |
    | Secret | `IONOS_SFTP_PASSWORD` | SFTP-Passwort |
    | Secret | `SMTP_PASSWORD` | Passwort des Postfachs noreply@pizzikato.de |
 
-   Sobald `IONOS_SFTP_HOST` gesetzt ist, läuft das Deployment bei jedem Push (oder manuell unter *Actions → Deploy zu IONOS → Run workflow*).
+   Das Deployment läuft bei jedem Push auf `main` (oder manuell unter *Actions → Deploy zu IONOS → Run workflow*). Fehlt ein Zugang, bricht es mit einer Meldung ab.
 3. **Testen:** Bei IONOS eine Subdomain (z. B. `neu.pizzikato.de`) anlegen und auf den Zielordner zeigen lassen. Dort lässt sich alles inkl. Formular prüfen, während die alte Seite noch läuft.
 4. **Umschalten:** Unter *Domains & SSL → pizzikato.de → Ziel* den Webspace-Ordner auf den Zielordner (`/pizzikato-astro`) ändern. Dasselbe für `www.pizzikato.de`. Die alte WordPress-Installation bleibt im alten Ordner liegen und kann nach erfolgreicher Umstellung gelöscht werden (vorher Backup).
 

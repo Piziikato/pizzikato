@@ -15,8 +15,6 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # Läuft erst, wenn die IONOS-Zugangsdaten im Repository hinterlegt sind (siehe README)
-    if: vars.IONOS_SFTP_HOST != ''
     steps:
       - uses: actions/checkout@v7
 
@@ -52,10 +50,16 @@ jobs:
             file_put_contents("dist/api/config.php", "<?php\nreturn " . var_export($config, true) . ";\n");
           '
 
-      - name: Zielordner prüfen
+      - name: Zugangsdaten und Zielordner prüfen
         env:
+          SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
           TARGET: ${{ vars.IONOS_SFTP_PATH }}
         run: |
+          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USER" ] || [ -z "$SFTP_PASSWORD" ]; then
+            echo "IONOS-Zugangsdaten fehlen (Secrets IONOS_SFTP_HOST, IONOS_SFTP_USER, IONOS_SFTP_PASSWORD)"; exit 1
+          fi
           # Schutz: niemals ins Wurzelverzeichnis des Webspace spiegeln (dort liegen ggf. andere Daten)
           case "$TARGET" in
             ""|"/"|"."|"./") echo "IONOS_SFTP_PATH muss ein eigener Unterordner sein, z. B. /pizzikato-astro"; exit 1 ;;
@@ -63,8 +67,8 @@ jobs:
 
       - name: Per SFTP zu IONOS hochladen
         env:
-          SFTP_HOST: ${{ vars.IONOS_SFTP_HOST }}
-          SFTP_USER: ${{ vars.IONOS_SFTP_USER }}
+          SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
           SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
           TARGET: ${{ vars.IONOS_SFTP_PATH }}
         run: |
